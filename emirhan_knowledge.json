@@ -580,7 +580,7 @@
     "url": "https://github.com/emirhangungormez",
     "bio": "Unreal Authorized Instructor, UE5/Unity Md. Indie Game Developer, R&D Manager and Blockchain/Cyber Researcher",
     "stats": {
-      "public_repos": 59,
+      "public_repos": 60,
       "followers": 39,
       "location": "Türkiye / Bursa"
     },
@@ -756,6 +756,12 @@
         "url": "https://github.com/emirhangungormez/email-routing-template",
         "language": "TypeScript",
         "description": "Yeni eklenen GitHub projesi."
+      },
+      {
+        "name": "han-fab-demos",
+        "url": "https://github.com/emirhangungormez/han-fab-demos",
+        "language": "Bilinmiyor",
+        "description": "Demo projects for HAN plugins on Fab"
       }
     ],
     "game_development_repos": [
@@ -962,6 +968,6 @@
     ]
   },
   "metadata": {
-    "last_auto_updated_at": "2026-12-02T20:09:49.403Z"
+    "last_auto_updated_at": "2026-12-03T23:50:11.085Z"
   }
 }
