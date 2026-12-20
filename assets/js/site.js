@@ -14,7 +14,6 @@
     "/404.html": "/en/404.html",
     "/500.html": "/en/500.html",
     "/admin.html": "/en/admin.html",
-    "/ai.html": "/en/ai.html",
     "/blog.html": "/en/blog.html",
     "/blog/": "/en/blog/",
     "/blog/index.html": "/en/blog/index.html",
@@ -56,7 +55,6 @@
           ["Process", `${homePath}#process`],
           ["Blog", "/en/blog.html"],
           ["CV", "/en/cv.html"],
-          ["Digital Emirhan", "/en/ai.html"],
           ["Contact", "/en/contact.html"],
         ]
       : [
@@ -66,7 +64,6 @@
           ["Süreç", `${homePath}#process`],
           ["Blog", "/blog.html"],
           ["Özgeçmiş", "/cv.html"],
-          ["Sanal Emirhan", "/ai.html"],
           ["İletişim", "/iletisim.html"],
         ];
 
@@ -225,10 +222,6 @@
     event.stopImmediatePropagation();
     window.location.assign(url.href);
   }, true);
-
-  document.querySelectorAll('a[href$="/ai.html"], a[href="ai.html"], a[href$="/en/ai.html"], a[href="../ai.html"]').forEach((link) => {
-    link.setAttribute("data-barba-prevent", "self");
-  });
 
   document.querySelectorAll('a[hreflang="tr"], a[hreflang="en"]').forEach((link) => {
     const linkLanguage = link.getAttribute("hreflang");
@@ -764,7 +757,6 @@
         { href: "/en/#process", label: "Process" },
         { href: "/en/blog.html", label: "Blog" },
         { href: "/en/cv.html", label: "CV" },
-        { href: "/en/ai.html", label: "Digital Emirhan" },
         { href: "/en/contact.html", label: "Contact" }
       ] : [
         { href: "index.html", label: "Ana Sayfa" },
@@ -773,7 +765,6 @@
         { href: "index.html#process", label: "Süreç" },
         { href: "blog.html", label: "Blog" },
         { href: "cv.html", label: "Özgeçmiş" },
-        { href: "ai.html", label: "Sanal Emirhan" },
         { href: "iletisim.html", label: "İletişim" }
       ];
 

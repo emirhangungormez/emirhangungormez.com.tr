@@ -26,305 +26,44 @@
     <meta name="twitter:title" content="500 — Genel Ağ veya Sunucu Hatası | Emirhan Güngörmez">
     <meta name="twitter:description" content="Genel ağda veya sunucuda bir aksaklık oluştu.">
     <meta name="twitter:image" content="https://emirhangungormez.com.tr/assets/images/og-min.jpg">
-    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
     <link rel="manifest" href="https://emirhangungormez.com.tr/assets/favicon/site.webmanifest">
-    <meta name="theme-color" content="#efefef">
-    <link rel="preload" href="assets/fonts/PPMori-Regular.woff" as="font" type="font/woff" crossorigin>
-    <link rel="stylesheet" href="assets/css/bundle.css?v=20260828-yt3">
-    
-    <style>
-        .error-hero {
-            position: relative;
-            padding-top: 9em;
-            padding-bottom: 4em;
-            overflow: hidden;
-            min-height: 70vh;
-            display: flex;
-            align-items: center;
-        }
-
-        #matrixCanvas {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 1;
-            opacity: 0.65;
-            transition: opacity 0.4s ease;
-        }
-
-        .error-content {
-            position: relative;
-            z-index: 2;
-            width: 100%;
-        }
-
-        .error-code-glitch {
-            font-size: clamp(4.5rem, 12vw, 9rem);
-            font-weight: 700;
-            line-height: 0.95;
-            letter-spacing: -0.04em;
-            margin-bottom: 0.25em;
-            cursor: pointer;
-            user-select: none;
-            display: inline-block;
-            transition: transform 0.2s ease, color 0.3s ease;
-            font-family: inherit;
-            min-width: 3ch;
-            text-align: left;
-        }
-        .error-code-glitch:hover {
-            transform: scale(1.02);
-            color: #10b981;
-        }
-
-        .error-lead {
-            max-width: 44em;
-            font-size: 1.15rem;
-            line-height: 1.65;
-            opacity: 0.88;
-            margin-top: 1em;
-            margin-bottom: 2em;
-        }
-
-        .actions-group {
-            display: flex;
-            gap: 1.25em;
-            align-items: center;
-            flex-wrap: wrap;
-            margin-top: 2.5em;
-        }
-    </style>
+    <meta name="theme-color" content="#efede8">
+    <link rel="preload" href="/assets/fonts/PPMori-Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/css/v3.css?v=4.2">
 </head>
-
-<body data-barba="wrapper" class="blog-page">
-    <div id="viewport">
-        <div data-barba="container" data-barba-namespace="500">
-            <header id="header" class="header">
-                <div class="wrapper">
-                    <nav class="nav">
-                        <a href="index.html" class="nav__logo header__item">Emirhan Güngörmez</a>
-                        <div class="nav__links">
-                            <a href="index.html" class="nav__link header__item text-link">Ana Sayfa</a>
-                            <a href="index.html#about" class="nav__link header__item text-link">Hakkımda</a>
-                            <a href="index.html#work" class="nav__link header__item text-link">İş</a>
-                            <a href="index.html#process" class="nav__link header__item text-link">Süreç</a>
-                            <a href="blog.html" class="nav__link header__item text-link">Blog</a>
-                            <a href="cv.html" class="nav__link header__item text-link">Özgeçmiş</a>
-                            <a href="iletisim.html" class="nav__link header__item text-link">İletişim</a>
-                        </div>
-                        
-                        <label class="nav__theme header__item" role="button" tabindex="0">
-                            <div class="nav__theme__icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 12 12" class="cc-moon"><path fill="none" d="M0 0h12v12H0z"></path><path fill="currentColor" d="M6.315 10.617q-.223 0-.448-.02a4.93 4.93 0 0 1-.876-9.66.394.394 0 0 1 .486.486 4.142 4.142 0 0 0 5.1 5.1.394.394 0 0 1 .486.486 4.943 4.943 0 0 1-4.748 3.608Zm-1.741-8.69a4.142 4.142 0 1 0 5.5 5.5 4.931 4.931 0 0 1-5.5-5.5Z"></path></svg>
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="cc-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-                            </div>
-                            <input id="toggleTheme" type="checkbox" name="theme" class="nav__theme__toggle">
-                            <div id="toggleThemeText" class="nav__theme__text">Aydınlık</div>
-                        </label>
-                    </nav>
-                </div>
-            </header>
-
-            <main>
-                <section class="error-hero">
-                    <canvas id="matrixCanvas"></canvas>
-                    
-                    <div class="wrapper error-content">
-                        <div class="error-code-glitch" id="glitchCode" title="Yenilemek için tıklayın">500</div>
-
-                        <h1 style="font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 600; margin-bottom: 0.4em;">Genel Ağda veya Sunucuda Bir Aksaklık Oluştu</h1>
-
-                        <p class="error-lead">
+<body class="v3 inner">
+    <a class="skip" href="#main">İçeriğe geç</a>
+    <header class="hd">
+        <a class="hd-name" href="/">Emirhan Güngörmez</a>
+        <nav class="hd-nav" aria-label="Ana menü"><a href="/#isler">İşler</a><a href="/blog.html">Yazılar</a><a href="/cv.html">Özgeçmiş</a><a href="/lab.html">Lab</a><a href="/iletisim.html">İletişim</a></nav>
+        <div class="hd-right"><span class="lang"><a href="/500.html" aria-current="true" hreflang="tr">TR</a><a href="/en/500.html" hreflang="en">EN</a></span><button class="hd-burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menü"><span></span><span></span></button></div>
+    </header>
+    <div class="mnav" id="mnav" hidden><nav><a href="/#isler">İşler</a><a href="/blog.html">Yazılar</a><a href="/cv.html">Özgeçmiş</a><a href="/lab.html">Lab</a><a href="/iletisim.html">İletişim</a></nav><span class="lang"><a href="/500.html" aria-current="true" hreflang="tr">TR</a><a href="/en/500.html" hreflang="en">EN</a></span></div>
+    <main id="main">
+<div class="page"><section class="page-head err">
+                        <div class="err-code" id="glitchCode" title="Yenilemek için tıklayın">500</div>
+                        <h1>Genel Ağda veya Sunucuda Bir Aksaklık Oluştu</h1>
+                        <p class="lead">
                             Genel ağ veri aktarımında veya sunucu yanıtlarında geçici bir kesinti algılandı. Sayfayı yenileyebilir veya biraz sonra tekrar deneyebilirsiniz.
                         </p>
-
-                        <div class="actions-group">
-                            <a href="index.html" class="button">
-                                <span class="button__text">Ana Sayfaya Dön</span>
-                                <div class="button__icon">
-                                    <div class="button__icon__bg"></div>
-                                    <svg fill="none" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="m7.012 18.069 9.702-9.702v7.298l1.499.028-.014-8.81-1.132-1.132-8.81-.014.028 1.499h7.298L5.88 16.937l1.131 1.132Z" fill="currentColor"></path></svg>
-                                </div>
+                        <div>
+                            <a class="btn" href="/index.html">
+                                <span>Ana Sayfaya Dön</span>
                             </a>
                         </div>
-                    </div>
-                </section>
-            </main>
-
-            <footer class="footer">
-                <div class="wrapper">
-                    <div class="footer__grid">
-                        <div class="footer__copy">
-                            <span>©</span>
-                            <span id="footerYear">2026</span>
-                            <span>All Rights Reserved.</span>
-                        </div>
-                        <ul class="footer__links">
-                            <li>
-                                <a href="https://github.com/emirhangungormez" target="_blank" class="text-link">Github</a>
-                            </li>
-                            <li>
-                                <a href="https://www.linkedin.com/in/emirhangungormez" target="_blank" class="text-link">Linkedin</a>
-                            </li>
-                            <li>
-                                <a href="https://twitter.com/emirhangngrmz" target="_blank" class="text-link">Twitter (X)</a>
-                            </li>
-                            <li>
-                                <a href="https://medium.com/@emirhangungormez" target="_blank" class="text-link">Medium</a>
-                            </li>
-                            <li>
-                                <a href="https://www.youtube.com/@han23studio" target="_blank" class="text-link">YouTube</a>
-                            </li>
-                            <li>
-                                <a href="https://www.artstation.com/han23studio" target="_blank" class="text-link">Artstation</a>
-                            </li>
-                            <li><a href="en/500.html" class="text-link" hreflang="en">English</a></li>
-                            <li><a href="gizlilik.html" class="text-link">Gizlilik ve Çerezler</a></li>
-                        </ul>
-                        <div class="footer__legal">
-                            <a href="https://han13.emirhangungormez.com.tr" target="_blank" aria-label="Han13 Studio">
-                                <img src="assets/images/logos/han13.svg" alt="Han13 Logo" class="footer__logo-img" width="250" height="36">
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </footer>
+                </section><div class="page-body">
+            </div></div>
+    </main>
+    <footer class="ft">
+        <div class="wrap ft-in">
+            <div><h2 class="tt">Bir selam ver<span>(Bursa, Türkiye)</span></h2><a class="ft-mail" href="mailto:han23studio@gmail.com">han23studio@gmail.com</a></div>
+            <div class="ft-cols"><div><a href="https://github.com/emirhangungormez" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/emirhangungormez" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://twitter.com/emirhangngrmz" target="_blank" rel="noopener noreferrer">X / Twitter</a><a href="https://medium.com/@emirhangungormez" target="_blank" rel="noopener noreferrer">Medium</a><a href="https://www.youtube.com/@han23studio" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://www.artstation.com/han23studio" target="_blank" rel="noopener noreferrer">ArtStation</a><a href="https://store.steampowered.com/app/3849950/Barzakh_Star_Gardener/" target="_blank" rel="noopener noreferrer">Steam</a></div><div><a href="/blog.html">Blog</a><a href="/cv.html">Özgeçmiş</a><a href="/lab.html">Lab</a><a href="/iletisim.html">İletişim</a><a href="/gizlilik.html">Gizlilik ve çerezler</a></div></div>
         </div>
-    </div>
-
-    <script src="assets/js/bundle.js"></script>
-    <script src="assets/js/app.js"></script>
-    <script src="assets/js/site.js?v=20260816-mobile-nav1"></script>
-
-    <!-- Matrix Rain Canvas Engine -->
-    <script>
-        (function() {
-            var canvas = document.getElementById("matrixCanvas");
-            if (!canvas) return;
-            var ctx = canvas.getContext("2d");
-
-            var chars = "01234567895000101010150250350589ABCDEF";
-            var charArray = chars.split("");
-
-            var fontSize = 16;
-            var columns = 0;
-            var drops = [];
-
-            function initCanvas() {
-                var container = canvas.parentElement;
-                canvas.width = container.offsetWidth || window.innerWidth;
-                canvas.height = container.offsetHeight || window.innerHeight;
-
-                columns = Math.floor(canvas.width / fontSize);
-                drops = [];
-                for (var i = 0; i < columns; i++) {
-                    drops[i] = {
-                        y: Math.floor(Math.random() * -30),
-                        speed: 0.25 + Math.random() * 0.35,
-                        trailLength: 10 + Math.floor(Math.random() * 12),
-                        chars: []
-                    };
-                    for (var j = 0; j < 60; j++) {
-                        drops[i].chars[j] = charArray[Math.floor(Math.random() * charArray.length)];
-                    }
-                }
-            }
-
-            window.addEventListener("resize", initCanvas);
-            initCanvas();
-
-            function drawMatrix() {
-                var isDark = document.body.classList.contains("dark-mode") || 
-                             document.documentElement.getAttribute("data-theme") === "dark";
-
-                ctx.fillStyle = isDark ? "#111414" : "#efefef";
-                ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-                ctx.font = fontSize + "px 'PPMori-Regular', monospace, sans-serif";
-                ctx.textBaseline = "top";
-
-                for (var i = 0; i < drops.length; i++) {
-                    var drop = drops[i];
-                    var headY = Math.floor(drop.y);
-
-                    if (Math.random() < 0.04) {
-                        drop.chars[Math.abs(headY) % 60] = charArray[Math.floor(Math.random() * charArray.length)];
-                    }
-
-                    for (var t = 0; t < drop.trailLength; t++) {
-                        var row = headY - t;
-                        if (row < 0) continue;
-
-                        var yPos = row * fontSize;
-                        if (yPos > canvas.height) continue;
-
-                        var xPos = i * fontSize;
-                        var charToDraw = drop.chars[Math.abs(row) % 60];
-
-                        var alpha = 1 - (t / drop.trailLength);
-                        if (t === 0) {
-                            ctx.fillStyle = isDark ? "rgba(255, 255, 255, " + alpha + ")" : "rgba(5, 150, 105, " + alpha + ")";
-                        } else {
-                            ctx.fillStyle = isDark ? 
-                                "rgba(16, 185, 129, " + (alpha * 0.8) + ")" : 
-                                "rgba(5, 150, 105, " + (alpha * 0.8) + ")";
-                        }
-
-                        ctx.fillText(charToDraw, xPos, yPos);
-                    }
-
-                    drop.y += drop.speed;
-
-                    if ((drop.y - drop.trailLength) * fontSize > canvas.height) {
-                        drop.y = Math.floor(Math.random() * -20);
-                        drop.speed = 0.25 + Math.random() * 0.35;
-                        drop.trailLength = 10 + Math.floor(Math.random() * 12);
-                    }
-                }
-
-                requestAnimationFrame(drawMatrix);
-            }
-
-            drawMatrix();
-
-            // Strictly 3-character Scramble samples (No layout width widening or jumping)
-            var glitchElem = document.getElementById("glitchCode");
-            if (glitchElem) {
-                var targetText = "500";
-                var multilingualSamples = [
-                    "٥٠٠",  // Arabic 500
-                    "오공공", // Korean 500
-                    "五零零", // Chinese 500
-                    "٥٠٠",  // Arabic 500
-                    "500"   // Target
-                ];
-                var isGlitching = false;
-
-                function doMultilingualScramble() {
-                    if (isGlitching) return;
-                    isGlitching = true;
-                    var count = 0;
-                    var timer = setInterval(function() {
-                        glitchElem.textContent = multilingualSamples[count % multilingualSamples.length];
-                        count++;
-                        if (count >= 12) {
-                            clearInterval(timer);
-                            glitchElem.textContent = targetText;
-                            isGlitching = false;
-                        }
-                    }, 80);
-                }
-
-                glitchElem.addEventListener("mouseenter", doMultilingualScramble);
-                glitchElem.addEventListener("click", doMultilingualScramble);
-                setTimeout(doMultilingualScramble, 600);
-            }
-        })();
-    </script>
+        <div class="wrap ft-bottom"><span>© 2026 Emirhan Güngörmez</span><a href="#main">Başa dön ↑</a></div>
+    </footer>
+    <script src="/assets/js/v3.js?v=4.2" defer></script>
 </body>
 </html>

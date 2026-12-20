@@ -1,0 +1,90 @@
+/* Lab: Matrix havasında bir terminal. Arkada yeşil Arapça zikir harflerinden "dijital yağmur".
+   Tek yazı tipi (PP Mori); renkler siyah zemin üstünde yeşil tonlar. */
+.lab { --g: #2bd46d; --g-2: #8ff0b4; --g-3: rgba(43, 212, 109, .55); --bg: #020503; background: var(--bg); color: #c9f7da; }
+.lab ::selection { background: var(--g); color: #021; }
+
+/* üst menü: koyu zemin */
+.lab .hd { background: color-mix(in srgb, var(--bg) 72%, transparent); }
+.lab .hd-name { color: #e8fff0; }
+.lab .hd-nav { background: rgba(255, 255, 255, .05); box-shadow: inset 0 0 0 1px rgba(43, 212, 109, .18); }
+.lab .hd-nav a { color: rgba(220, 255, 232, .7); }
+.lab .hd-nav a:hover, .lab .hd-nav a[aria-current] { background: rgba(43, 212, 109, .14); color: #e8fff0; }
+.lab .lang { background: rgba(255, 255, 255, .05); box-shadow: inset 0 0 0 1px rgba(43, 212, 109, .18); }
+.lab .lang a { color: rgba(220, 255, 232, .55); }
+.lab .lang a[aria-current] { background: var(--g); color: #021; }
+.lab .hd-burger { background: rgba(255, 255, 255, .06); }
+.lab .hd-burger span { background: #e8fff0; }
+.lab .mnav { background: var(--bg); }
+.lab .mnav a { color: #e8fff0; }
+.lab .ft { display: none; }
+.lab .ss-track { background: rgba(43, 212, 109, .12); }
+.lab .ss-thumb { background: rgba(43, 212, 109, .6); }
+
+.lab-rain { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; pointer-events: none; }
+.lab-main { position: relative; z-index: 1; min-height: calc(100svh - 72px); display: flex; align-items: center; justify-content: center; padding: 20px var(--pad) 40px; }
+
+.term {
+    width: min(980px, 100%); height: min(680px, calc(100svh - 130px)); display: flex; flex-direction: column;
+    border-radius: 16px; overflow: hidden; background: rgba(2, 8, 4, .84); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    box-shadow: 0 0 0 1px rgba(43, 212, 109, .28), 0 30px 80px rgba(0, 0, 0, .6), 0 0 60px rgba(43, 212, 109, .08);
+}
+.term-bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid rgba(43, 212, 109, .16); font-size: 12px; letter-spacing: .04em; color: rgba(201, 247, 218, .6); }
+.term-bar i { width: 10px; height: 10px; border-radius: 50%; background: rgba(43, 212, 109, .25); }
+.term-bar i:first-child { background: rgba(43, 212, 109, .7); }
+.term-bar span { margin-left: auto; margin-right: auto; padding-right: 48px; }
+.term-out { flex: 1; overflow-y: auto; padding: 18px 20px 6px; font-size: 14.5px; line-height: 1.6; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(43, 212, 109, .4) transparent; }
+.term-out::-webkit-scrollbar { width: 6px; }
+.term-out::-webkit-scrollbar-thumb { background: rgba(43, 212, 109, .4); border-radius: 3px; }
+.term-out p { margin: 0; white-space: pre-wrap; word-break: break-word; min-height: 1.6em; }
+.term-out .cmd { color: #e8fff0; }
+.term-out .cmd b { font-weight: 400; color: var(--g); }
+.term-out .dim { color: rgba(201, 247, 218, .5); }
+.term-out .hi { color: var(--g-2); }
+.term-out .say { color: #e8fff0; }
+.term-out .who { color: var(--g); }
+.term-out .err { color: #ff8a7a; }
+.term-out .gold { color: #f3e7b0; }
+.term-out a { color: var(--g); text-decoration: underline; text-decoration-color: rgba(43, 212, 109, .35); text-underline-offset: 3px; }
+.term-out a:hover { text-decoration-color: var(--g); }
+.term-out .row { display: grid; grid-template-columns: 4.2em minmax(0, 1fr); gap: 0 10px; }
+.term-out .row > :first-child { color: rgba(201, 247, 218, .45); }
+.term-out canvas.banner { display: block; margin: 4px 0 10px; image-rendering: pixelated; }
+.term-in { display: flex; align-items: center; gap: 10px; padding: 10px 20px 16px; font-size: 14.5px; }
+.term-in label { flex: none; color: var(--g); }
+.term-in input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: #e8fff0; font: inherit; caret-color: var(--g); }
+.term-chips { display: none; flex-wrap: wrap; gap: 6px; padding: 0 20px 14px; }
+.term-chips button { padding: 6px 12px; border-radius: 999px; font-size: 12px; color: #c9f7da; background: rgba(43, 212, 109, .08); box-shadow: inset 0 0 0 1px rgba(43, 212, 109, .25); }
+.term-chips button:active { background: rgba(43, 212, 109, .2); }
+.lab.flash .term { box-shadow: 0 0 0 1px rgba(255, 255, 255, .6), 0 0 120px rgba(255, 255, 255, .25); transition: box-shadow .6s; }
+
+@media (max-width: 720px) {
+    .lab-main { padding: 8px 10px 14px; align-items: stretch; }
+    .term { height: calc(100svh - 96px); border-radius: 14px; }
+    .term-out { padding: 14px 14px 6px; font-size: 13.5px; }
+    .term-in { padding: 8px 14px 10px; font-size: 13.5px; }
+    .term-chips { display: flex; padding: 0 14px 12px; }
+    .term-bar span { padding-right: 0; }
+}
+
+/* düzeltmeler: sitenin paragraf rengi terminal metnini bastırmasın; koyu zeminde dil seçici ve menü düğmesi */
+.lab .term-out p, .lab .term-out .row > span { color: #c9f7da; }
+.lab .term-out p.dim, .lab .term-out .row > :first-child { color: rgba(201, 247, 218, .5); }
+.lab .term-out p.hi { color: var(--g-2); }
+.lab .term-out p.cmd { color: #e8fff0; }
+.lab .term-out p.err { color: #ff8a7a; }
+.lab .term-out p.gold { color: #f3e7b0; }
+.lab .term-out .row { grid-template-columns: 8.5em minmax(0, 1fr); }
+.v4.lab .lang { background: rgba(255, 255, 255, .05); box-shadow: inset 0 0 0 1px rgba(43, 212, 109, .2); }
+.v4.lab .lang::before { background: var(--g); box-shadow: 0 0 18px rgba(43, 212, 109, .35); }
+.v4.lab .lang a { color: rgba(220, 255, 232, .55); }
+.v4.lab .lang a:hover { color: #e8fff0; }
+.v4.lab .lang.ready a.is-on, .v4.lab .lang a[aria-current]:not(.ready *) { color: #021; }
+.v4.lab .hd-burger { background: rgba(255, 255, 255, .05); box-shadow: inset 0 0 0 1px rgba(43, 212, 109, .2); }
+.v4.lab .hd-burger:hover { background: rgba(43, 212, 109, .14); }
+.v4.lab .hd-burger span { background: #e8fff0; }
+.v4.lab .hd-burger[aria-expanded="true"] { background: var(--g); }
+.v4.lab .hd-burger[aria-expanded="true"] span { background: #021; }
+.v4.lab .hd-nav { background: rgba(255, 255, 255, .05); box-shadow: inset 0 0 0 1px rgba(43, 212, 109, .2); }
+.v4.lab .hd-nav a:hover, .v4.lab .hd-nav a[aria-current] { background: rgba(43, 212, 109, .16); color: #e8fff0; box-shadow: none; }
+@media (max-width: 720px) { .lab .term-out .row { grid-template-columns: 6.5em minmax(0, 1fr); } }
+.lab .term-out .row > :first-child { color: rgba(43, 212, 109, .85); }

@@ -27,13 +27,11 @@
     <meta name="twitter:title" content="Blog | Emirhan Güngörmez">
     <meta name="twitter:description" content="Emirhan Güngörmez Blog; oyun geliştirme, Kuran23, web teknolojileri, dijital ürünler, girişimcilik ve düşünsel üretim üzerine özgün yazılar.">
     <meta name="twitter:image" content="https://emirhangungormez.com.tr/assets/images/og-min.jpg">
-    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
     <link rel="manifest" href="https://emirhangungormez.com.tr/assets/favicon/site.webmanifest">
-    <meta name="theme-color" content="#efefef">
-    <link rel="preload" href="assets/fonts/PPMori-Regular.woff" as="font" type="font/woff" crossorigin>
-    <link rel="stylesheet" href="assets/css/bundle.css?v=20260828-yt3">
+    <meta name="theme-color" content="#efede8">
     <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -127,474 +125,120 @@
     }
   ]
 }</script>
-    <style>
-        .blog-list .wrapper {
-            display: grid !important;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) !important;
-            gap: 1.5em !important;
-        }
-
-        .blog-card {
-            position: relative !important;
-            display: flex !important;
-            flex-direction: column !important;
-            justify-content: space-between !important;
-            grid-template-columns: none !important;
-            column-gap: 0 !important;
-            min-height: 240px !important;
-            padding: 2.2em 1.8em !important;
-            background-color: #181818 !important;
-            color: #ffffff !important;
-            border: 1px solid rgba(255, 255, 255, 0.08) !important;
-            border-radius: 16px !important;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22) !important;
-            transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.35s ease, box-shadow 0.35s ease !important;
-            text-decoration: none !important;
-        }
-
-        .blog-card > span {
-            display: none !important;
-        }
-
-        .blog-card:hover {
-            transform: translateY(-4px) !important;
-            border-color: rgba(255, 255, 255, 0.28) !important;
-            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38) !important;
-        }
-
-        .blog-card__image {
-            width: 100% !important;
-            aspect-ratio: 16 / 9 !important;
-            overflow: hidden !important;
-            border-radius: 10px !important;
-            margin-bottom: 1.4em !important;
-            background-color: rgba(255, 255, 255, 0.05) !important;
-            border: 1px solid rgba(255, 255, 255, 0.08) !important;
-        }
-
-        .blog-card__image img {
-            width: 100% !important;
-            height: 100% !important;
-            object-fit: cover !important;
-            display: block !important;
-            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1) !important;
-        }
-
-        img[src*="george-berkeley"] {
-            object-position: center 15% !important;
-        }
-
-        .blog-card:hover .blog-card__image img {
-            transform: scale(1.04) !important;
-        }
-
-        .card-dots {
-            display: block;
-            margin-bottom: 1.8em;
-            color: #ffffff;
-            opacity: 0.7;
-        }
-
-        .blog-card h2 {
-            color: #ffffff !important;
-            font-size: 1.25rem !important;
-            font-weight: 500 !important;
-            line-height: 1.35 !important;
-            letter-spacing: -0.01em !important;
-            margin-bottom: 0.6em !important;
-            max-width: 100% !important;
-        }
-
-        .blog-card p {
-            color: rgba(255, 255, 255, 0.68) !important;
-            font-size: 0.88rem !important;
-            line-height: 1.5 !important;
-            margin-bottom: 1.2em !important;
-        }
-
-        .blog-card small {
-            color: rgba(255, 255, 255, 0.55) !important;
-            font-size: 0.76rem !important;
-            letter-spacing: 0.05em !important;
-            text-transform: uppercase !important;
-            display: block;
-            margin-bottom: 0.6em;
-        }
-
-        .blog-card__meta {
-            display: flex !important;
-            justify-content: space-between !important;
-            align-items: center !important;
-            color: rgba(255, 255, 255, 0.45) !important;
-            font-size: 0.78rem !important;
-            letter-spacing: 0.02em !important;
-            border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
-            padding-top: 0.9em !important;
-            margin-top: auto !important;
-        }
-
-        .blog-card__meta span {
-            display: inline-flex !important;
-            align-items: center !important;
-            gap: 0.35em !important;
-            white-space: nowrap !important;
-        }
-
-        @media screen and (max-width: 768px) {
-            .blog-card h2 {
-                font-size: 18px !important;
-            }
-            .blog-card p {
-                font-size: 15px !important;
-                line-height: 1.6 !important;
-            }
-            .blog-card small {
-                font-size: 12px !important;
-                line-height: 1.5 !important;
-            }
-        }
-    
-        /* YouTube Video Section */
-        .yt-section {
-            padding: 4.5em 0 5.5em;
-            position: relative;
-            width: 100%;
-        }
-
-        .yt-section__header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            margin-bottom: 2em;
-        }
-
-        .yt-section__header span {
-            display: block;
-            font-size: 0.85em;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-            color: rgba(255, 255, 255, 0.48);
-            margin-bottom: 0.35em;
-        }
-
-        body:not(.dark-mode) .yt-section__header span {
-            color: rgba(17, 20, 20, 0.52);
-        }
-
-        .yt-section__header h2 {
-            font-size: 2rem;
-            font-weight: 500;
-            letter-spacing: -0.02em;
-            margin: 0;
-        }
-
-        body.dark-mode .yt-section__header h2 {
-            color: #efefef;
-        }
-
-        body:not(.dark-mode) .yt-section__header h2 {
-            color: #111414;
-        }
-
-        .yt-grid {
-            display: grid !important;
-            grid-template-columns: repeat(3, 1fr) !important;
-            gap: 1.8em !important;
-            width: 100% !important;
-        }
-
-        .yt-video {
-            display: flex !important;
-            flex-direction: column !important;
-            text-decoration: none !important;
-            color: inherit !important;
-            cursor: pointer;
-            transition: opacity 0.2s ease;
-            min-width: 0 !important;
-            width: 100% !important;
-        }
-
-        .yt-video:hover {
-            opacity: 0.95;
-        }
-
-        .yt-video__thumb-wrap {
-            position: relative !important;
-            width: 100% !important;
-            aspect-ratio: 16 / 9 !important;
-            border-radius: 12px !important;
-            overflow: hidden !important;
-            background-color: #111 !important;
-            margin-bottom: 0.85em !important;
-        }
-
-        .yt-video__thumb {
-            width: 100% !important;
-            height: 100% !important;
-            max-width: 100% !important;
-            object-fit: cover !important;
-            display: block !important;
-            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
-        }
-
-        .yt-video:hover .yt-video__thumb {
-            transform: scale(1.04);
-        }
-
-        .yt-video__play-icon {
-            position: absolute !important;
-            top: 50% !important;
-            left: 50% !important;
-            transform: translate(-50%, -50%) !important;
-            width: 46px !important;
-            height: 46px !important;
-            background: rgba(0, 0, 0, 0.65) !important;
-            backdrop-filter: blur(6px) !important;
-            -webkit-backdrop-filter: blur(6px) !important;
-            border-radius: 50% !important;
-            display: flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            color: #ffffff !important;
-            transition: all 0.25s ease !important;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
-            pointer-events: none !important;
-            z-index: 2 !important;
-        }
-
-        .yt-video__play-icon svg {
-            margin-left: 2px;
-            fill: #ffffff;
-        }
-
-        .yt-video:hover .yt-video__play-icon {
-            background: #ff0000 !important;
-            transform: translate(-50%, -50%) scale(1.1) !important;
-            box-shadow: 0 6px 18px rgba(255, 0, 0, 0.45) !important;
-        }
-
-        .yt-video__title {
-            font-size: 0.98rem !important;
-            font-weight: 500 !important;
-            line-height: 1.42 !important;
-            margin: 0 0 0.4em !important;
-            display: -webkit-box !important;
-            -webkit-line-clamp: 2 !important;
-            -webkit-box-orient: vertical !important;
-            overflow: hidden !important;
-            transition: color 0.2s ease;
-        }
-
-        body.dark-mode .yt-video__title {
-            color: #ffffff !important;
-        }
-
-        body:not(.dark-mode) .yt-video__title {
-            color: #111414 !important;
-        }
-
-        .yt-video:hover .yt-video__title {
-            color: #ff2a2a !important;
-        }
-
-        body:not(.dark-mode) .yt-video:hover .yt-video__title {
-            color: #cc0000 !important;
-        }
-
-        .yt-video__meta {
-            display: flex !important;
-            align-items: center !important;
-            gap: 0.45em !important;
-            font-size: 0.82rem !important;
-        }
-
-        body.dark-mode .yt-video__meta {
-            color: rgba(255, 255, 255, 0.48) !important;
-        }
-
-        body:not(.dark-mode) .yt-video__meta {
-            color: rgba(17, 20, 20, 0.52) !important;
-        }
-
-        @media screen and (max-width: 900px) {
-            .yt-grid {
-                grid-template-columns: repeat(2, 1fr) !important;
-            }
-        }
-
-        @media screen and (max-width: 600px) {
-            .yt-grid {
-                grid-template-columns: 1fr !important;
-                gap: 2em !important;
-            }
-        }
-
-    </style>
+    <link rel="preload" href="/assets/fonts/PPMori-Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/css/v3.css?v=4.2">
 </head>
-<body data-barba="wrapper" class="blog-page">
-    <div id="viewport">
-        <div data-barba="container" data-barba-namespace="blog">
-            <header id="header" class="header">
-                <div class="wrapper">
-                    <nav class="nav">
-                        <a href="index.html" class="nav__logo header__item">Emirhan Güngörmez</a>
-                        <div class="nav__links">
-                            <a href="index.html" class="nav__link header__item text-link">Ana Sayfa</a>
-                            <a href="index.html#about" class="nav__link header__item text-link">Hakkımda</a>
-                            <a href="index.html#work" class="nav__link header__item text-link">İş</a>
-                            <a href="index.html#process" class="nav__link header__item text-link">Süreç</a>
-                            <a href="blog.html" class="nav__link header__item text-link">Blog</a>
-                            <a href="cv.html" class="nav__link header__item text-link">Özgeçmiş</a>
-                            <a href="iletisim.html" class="nav__link header__item text-link">İletişim</a>
-                        </div>
-                        
-                        <label class="nav__theme header__item" role="button" tabindex="0">
-                            <div class="nav__theme__icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 12 12" class="cc-moon"><path fill="none" d="M0 0h12v12H0z"></path><path fill="currentColor" d="M6.315 10.617q-.223 0-.448-.02a4.93 4.93 0 0 1-.876-9.66.394.394 0 0 1 .486.486 4.142 4.142 0 0 0 5.1 5.1.394.394 0 0 1 .486.486 4.943 4.943 0 0 1-4.748 3.608Zm-1.741-8.69a4.142 4.142 0 1 0 5.5 5.5 4.931 4.931 0 0 1-5.5-5.5Z"></path></svg>
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="cc-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-                            </div>
-                            <input id="toggleTheme" type="checkbox" name="theme" class="nav__theme__toggle">
-                            <div id="toggleThemeText" class="nav__theme__text">Aydınlık</div>
-                        </label>
-                    </nav>
-                </div>
-            </header>
-            <main>
-                <section class="blog-hero"><div class="wrapper"><span>/ Blog</span><h1>Yazılar, notlar ve üretim kayıtları</h1><p>Oyun geliştirme, web teknolojileri, Kuran23, dijital ürünler, ajans faaliyetleri, felsefi denemeler ve üretim disiplini üzerine düzenli yayın alanı.</p></div></section>
-                <section class="blog-list"><div class="wrapper">
-                    <a href="blog/unvansizlar-cemiyeti-diplomasiz-bir-hakikat-ekolojisi.html" class="blog-card blog-card--has-image">
+<body class="v3 inner">
+    <a class="skip" href="#main">İçeriğe geç</a>
+    <header class="hd">
+        <a class="hd-name" href="/">Emirhan Güngörmez</a>
+        <nav class="hd-nav" aria-label="Ana menü"><a href="/#isler">İşler</a><a href="/blog.html" aria-current="page">Yazılar</a><a href="/cv.html">Özgeçmiş</a><a href="/lab.html">Lab</a><a href="/iletisim.html">İletişim</a></nav>
+        <div class="hd-right"><span class="lang"><a href="/blog.html" aria-current="true" hreflang="tr">TR</a><a href="/en/blog.html" hreflang="en">EN</a></span><button class="hd-burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menü"><span></span><span></span></button></div>
+    </header>
+    <div class="mnav" id="mnav" hidden><nav><a href="/#isler">İşler</a><a href="/blog.html" aria-current="page">Yazılar</a><a href="/cv.html">Özgeçmiş</a><a href="/lab.html">Lab</a><a href="/iletisim.html">İletişim</a></nav><span class="lang"><a href="/blog.html" aria-current="true" hreflang="tr">TR</a><a href="/en/blog.html" hreflang="en">EN</a></span></div>
+    <main id="main">
+<div class="page"><section class="page-head"><span>/ Blog</span><h1>Yazılar, notlar ve üretim kayıtları</h1><p>Oyun geliştirme, web teknolojileri, Kuran23, dijital ürünler, ajans faaliyetleri, felsefi denemeler ve üretim disiplini üzerine düzenli yayın alanı.</p></section><div class="page-body">
+                <section class="cards">
+                    <a class="pcard" href="/blog/unvansizlar-cemiyeti-diplomasiz-bir-hakikat-ekolojisi.html">
                         <div>
-                            <div class="blog-card__image"><img src="assets/images/blog/unvansizlar-cemiyeti.webp" alt="Unvansızlar Cemiyeti görseli" loading="lazy"></div>
+                            <div class="pimg"><img src="/assets/images/blog/unvansizlar-cemiyeti.webp" alt="Unvansızlar Cemiyeti görseli" loading="lazy"></div>
                             <small>Felsefe ve Ekoloji</small>
                             <h2>Unvansızlar Cemiyeti; Diplomasız Bir Hakikat Ekolojisi</h2>
                             <p>Farabi, İbn Sina ve Gazali'nin terbiye anlayışından hareketle; günümüz akademisine, unvansızlık ve bütüncül hakikat anlayışına dair felsefi bir sorgulama.</p>
                         </div>
-                        <div class="blog-card__meta">
-                            <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.65;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> 2026-08-10</span>
-                            <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.65;"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 7 dk</span>
+                        <div class="pmeta">
+                            <span> 2026-08-10</span>
+                            <span> 7 dk</span>
                         </div>
                     </a>
-                    <a href="blog/immateryalizm-ve-berkeleyin-idealizmi.html" class="blog-card blog-card--has-image">
+                    <a class="pcard" href="/blog/immateryalizm-ve-berkeleyin-idealizmi.html">
                         <div>
-                            <div class="blog-card__image"><img src="assets/images/blog/george-berkeley.jpg" alt="George Berkeley görseli" loading="lazy"></div>
+                            <div class="pimg"><img src="/assets/images/blog/george-berkeley.jpg" alt="George Berkeley görseli" loading="lazy"></div>
                             <small>Felsefe ve Teoloji</small>
                             <h2>Meçhul Hakikatin Biçimsiz Tasvirlerinde: İmmateryalizm ve Berkeley'in İidealizmi</h2>
                             <p>Putperestlerin tanrıtanımaz eğilimleri, algısal estetik ve George Berkeley’in varoluş ilkesi üzerine felsefi bir sorgulama.</p>
                         </div>
-                        <div class="blog-card__meta">
-                            <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.65;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> 2026-08-02</span>
-                            <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.65;"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 6 dk</span>
+                        <div class="pmeta">
+                            <span> 2026-08-02</span>
+                            <span> 6 dk</span>
                         </div>
                     </a>
-                    <a href="blog/barzakh-star-gardener-etkilesimli-kissa-gaybi-esikler.html" class="blog-card blog-card--has-image">
+                    <a class="pcard" href="/blog/barzakh-star-gardener-etkilesimli-kissa-gaybi-esikler.html">
                         <div>
-                            <div class="blog-card__image"><img src="assets/images/projects/steam/barzakh-hero.jpg" alt="Barzakh: Star Gardener görseli" loading="lazy"></div>
+                            <div class="pimg"><img src="/assets/images/projects/steam/barzakh-hero.jpg" alt="Barzakh: Star Gardener görseli" loading="lazy"></div>
                             <small>Oyun ve Felsefi Anlatı</small>
                             <h2>Barzakh: Star Gardener Oyunu ve Etkileşimli Kıssanın Gaybî Eşikleri Üzerine</h2>
                             <p>Dede Korkut, Küçük Prens, Dante ve tasavvufî eşikler üzerinden Barzakh anlatısına uzun bir okuma.</p>
                         </div>
-                        <div class="blog-card__meta">
-                            <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.65;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> 2026-06-02</span>
-                            <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.65;"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 9 dk</span>
+                        <div class="pmeta">
+                            <span> 2026-06-02</span>
+                            <span> 9 dk</span>
                         </div>
                     </a>
-                    <a href="blog/commentarius-perpetuus-uniqus-martyrium.html" class="blog-card blog-card--has-image">
+                    <a class="pcard" href="/blog/commentarius-perpetuus-uniqus-martyrium.html">
                         <div>
-                            <div class="blog-card__image"><img src="assets/images/blog/kudus-uniqus-martyrium.jpg" alt="Kudüs ve Biricik Şehitlik görseli" loading="lazy"></div>
+                            <div class="pimg"><img src="/assets/images/blog/kudus-uniqus-martyrium.jpg" alt="Kudüs ve Biricik Şehitlik görseli" loading="lazy"></div>
                             <small>Felsefi Deneme</small>
                             <h2>Commentarius Perpetuus in "Uniqus Martyrium"</h2>
                             <p>Keder, idrak, yalnızlık ve modern düşünmenin çözülüşü üzerine felsefi ve edebi bir deneme.</p>
                         </div>
-                        <div class="blog-card__meta">
-                            <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.65;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> 2026-06-02</span>
-                            <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.65;"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 12 dk</span>
+                        <div class="pmeta">
+                            <span> 2026-06-02</span>
+                            <span> 12 dk</span>
                         </div>
                     </a>
-                </div></section>
-
-                <section id="youtube-videos" class="yt-section">
-                    <div class="wrapper">
-                        <div class="yt-section__header">
+                </section>
+                <section class="block" id="youtube-videos">
+                        <div class="sec-head">
                             <div>
                                 <span>/ YouTube</span>
                                 <h2>Son Videolar</h2>
                             </div>
-                            <a href="https://www.youtube.com/@han23studio" target="_blank" rel="noopener noreferrer" class="text-link">Tüm Videolar</a>
+                            <a href="https://www.youtube.com/@han23studio" target="_blank" rel="noopener noreferrer">Tüm Videolar</a>
                         </div>
-                        <div class="yt-grid" aria-label="Son YouTube videoları">
-                            <a href="https://www.youtube.com/watch?v=69vnDbbrs2g" target="_blank" rel="noopener noreferrer" class="yt-video">
-                                <div class="yt-video__thumb-wrap">
-                                    <img src="assets/images/youtube/sequence-node.jpg" alt="Unreal Engine Blueprint – Sequence Node" class="yt-video__thumb" loading="lazy">
-                                    <div class="yt-video__play-icon" aria-hidden="true">
-                                        <svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                                    </div>
-                                </div>
-                                <h3 class="yt-video__title">Unreal Engine Blueprint – Sequence Node | 100 Temel Blueprint Node'u</h3>
-                                <div class="yt-video__meta">
+                        <div class="vids">
+                            <a class="vid" href="https://www.youtube.com/watch?v=69vnDbbrs2g" target="_blank" rel="noopener noreferrer">
+                                <div class="vimg">
+                                    <img src="/assets/images/youtube/sequence-node.jpg" alt="Unreal Engine Blueprint – Sequence Node" loading="lazy">
+                                <h3>Unreal Engine Blueprint – Sequence Node | 100 Temel Blueprint Node'u</h3>
+                                <div class="small">
                                     <span>Han13 Studio</span>
                                     <span>•</span>
                                     <span>2026-08-27</span>
                                 </div>
-                            </a>
-                            <a href="https://www.youtube.com/watch?v=R1vvp-JH_1U" target="_blank" rel="noopener noreferrer" class="yt-video">
-                                <div class="yt-video__thumb-wrap">
-                                    <img src="assets/images/youtube/branch-node.jpg" alt="Unreal Engine Blueprint – Branch Node" class="yt-video__thumb" loading="lazy">
-                                    <div class="yt-video__play-icon" aria-hidden="true">
-                                        <svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                                    </div>
-                                </div>
-                                <h3 class="yt-video__title">Unreal Engine Blueprint – Branch Node | 100 Temel Blueprint Node'u</h3>
-                                <div class="yt-video__meta">
+                            </div>
+                            <a class="vid" href="https://www.youtube.com/watch?v=R1vvp-JH_1U" target="_blank" rel="noopener noreferrer">
+                                <div class="vimg">
+                                    <img src="/assets/images/youtube/branch-node.jpg" alt="Unreal Engine Blueprint – Branch Node" loading="lazy">
+                                <h3>Unreal Engine Blueprint – Branch Node | 100 Temel Blueprint Node'u</h3>
+                                <div class="small">
                                     <span>Han13 Studio</span>
                                     <span>•</span>
                                     <span>2026-08-25</span>
                                 </div>
-                            </a>
-                            <a href="https://www.youtube.com/watch?v=dhsVbxH0BX4" target="_blank" rel="noopener noreferrer" class="yt-video">
-                                <div class="yt-video__thumb-wrap">
-                                    <img src="assets/images/youtube/barzakh-devlog-1.jpg" alt="#Devlog 1 - Barzakh: Star Gardener" class="yt-video__thumb" loading="lazy">
-                                    <div class="yt-video__play-icon" aria-hidden="true">
-                                        <svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                                    </div>
-                                </div>
-                                <h3 class="yt-video__title">#Devlog 1 - Barzakh: Star Gardener - A New Puzzle/Adventure Indie Game!</h3>
-                                <div class="yt-video__meta">
+                            </div>
+                            <a class="vid" href="https://www.youtube.com/watch?v=dhsVbxH0BX4" target="_blank" rel="noopener noreferrer">
+                                <div class="vimg">
+                                    <img src="/assets/images/youtube/barzakh-devlog-1.jpg" alt="#Devlog 1 - Barzakh: Star Gardener" loading="lazy">
+                                <h3>#Devlog 1 - Barzakh: Star Gardener - A New Puzzle/Adventure Indie Game!</h3>
+                                <div class="small">
                                     <span>Han13 Studio</span>
                                     <span>•</span>
                                     <span>2025-07-09</span>
                                 </div>
-                            </a>
-                        </div>
-                    </div>
-                </section>
-            </main>
-            <footer class="footer">
-                <div class="wrapper">
-                    <div class="footer__grid">
-                        <div class="footer__copy">
-                            <span>©</span>
-                            <span id="footerYear">2026</span>
-                            <span>All Rights Reserved.</span>
-                        </div>
-                        <ul class="footer__links">
-                            <li><a href="https://github.com/emirhangungormez" target="_blank" class="text-link">Github</a></li>
-                            <li><a href="https://www.linkedin.com/in/emirhangungormez" target="_blank" class="text-link">Linkedin</a></li>
-                            <li><a href="https://twitter.com/emirhangngrmz" target="_blank" class="text-link">X (Twitter)</a></li>
-                            <li><a href="https://medium.com/@emirhangungormez" target="_blank" class="text-link">Medium</a></li>
-                            <li><a href="https://www.youtube.com/@han23studio" target="_blank" class="text-link">YouTube</a></li>
-                            <li><a href="https://www.artstation.com/han23studio" target="_blank" class="text-link">Artstation</a></li>
-                            <li><a href="en/blog.html" class="text-link" hreflang="en">English</a></li>
-                            <li><a href="gizlilik.html" class="text-link">Gizlilik ve Çerezler</a></li>
-                        </ul>
-                        <div class="footer__legal">
-                            <a href="https://han13.emirhangungormez.com.tr" target="_blank" aria-label="Han13 Studio">
-                                <img src="assets/images/logos/han13.svg" alt="Han13 Logo" class="footer__logo-img" width="250" height="36">
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </footer>
-        </div></div>
-    <script src="assets/js/bundle.js"></script><script src="assets/js/app.js"></script><script src="assets/js/site.js?v=20260816-mobile-nav1"></script>
+                            </div>
+                        </a>
+                    </a>
+                </a>
+            </div></div>
+    </main>
+    <footer class="ft">
+        <div class="wrap ft-in">
+            <div><h2 class="tt">Bir selam ver<span>(Bursa, Türkiye)</span></h2><a class="ft-mail" href="mailto:han23studio@gmail.com">han23studio@gmail.com</a></div>
+            <div class="ft-cols"><div><a href="https://github.com/emirhangungormez" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/emirhangungormez" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://twitter.com/emirhangngrmz" target="_blank" rel="noopener noreferrer">X / Twitter</a><a href="https://medium.com/@emirhangungormez" target="_blank" rel="noopener noreferrer">Medium</a><a href="https://www.youtube.com/@han23studio" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://www.artstation.com/han23studio" target="_blank" rel="noopener noreferrer">ArtStation</a><a href="https://store.steampowered.com/app/3849950/Barzakh_Star_Gardener/" target="_blank" rel="noopener noreferrer">Steam</a></div><div><a href="/blog.html">Blog</a><a href="/cv.html">Özgeçmiş</a><a href="/lab.html">Lab</a><a href="/iletisim.html">İletişim</a><a href="/gizlilik.html">Gizlilik ve çerezler</a></div></div>
+        </div>
+        <div class="wrap ft-bottom"><span>© 2026 Emirhan Güngörmez</span><a href="#main">Başa dön ↑</a></div>
+    </footer>
+    <script src="/assets/js/v3.js?v=4.2" defer></script>
 </body>
 </html>
