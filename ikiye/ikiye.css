@@ -37,7 +37,7 @@ html, body {
     font-family: "PP Mori", system-ui, -apple-system, sans-serif;
     font-weight: 400;
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
+    overflow-x: clip;
 }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
@@ -612,3 +612,874 @@ h1, h2, h3, h4 { font-weight: 400; }
     html { scroll-behavior: auto; }
     .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+
+/* ---------- Ferah yuvarlatılmış header + Dune açılış uyumu ---------- */
+html[data-world="arrakis"] { --accent: #1d4e89; }
+html[data-world="caladan"] { --accent: #1a4b6e; }
+html[data-world="giedi"]   { --accent: #111111; }
+html[data-world="ix"]      { --accent: #8c5e2a; }
+
+.top-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: color-mix(in srgb, #ffffff 86%, transparent);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-bottom: 0;
+    transition: transform .45s cubic-bezier(.2, .8, .2, 1);
+}
+.top-wrap.away { transform: translateY(-100%); }
+.top-dot { display: none; }
+.top-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px;
+    border-radius: 999px;
+    background: #f5f5f3;
+}
+.top-nav a {
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    color: var(--ink-2);
+    transition: background .25s ease, color .25s ease;
+}
+.top-nav a:hover { background: #ffffff; color: var(--ink); }
+.top-lang {
+    display: inline-flex;
+    align-items: center;
+    height: 40px;
+    padding: 4px;
+    gap: 2px;
+    border: 0;
+    border-radius: 999px;
+    background: #f5f5f3;
+    font-size: 12px;
+    letter-spacing: .04em;
+}
+.top-lang a {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 32px;
+    border-radius: 999px;
+    color: var(--ink-3);
+}
+.top-lang a[aria-current="true"] {
+    background: #ffffff;
+    color: var(--ink);
+}
+.work-frame { border-radius: 16px; }
+.vthumb { border-radius: 14px; }
+
+/* ---------- Felsefe × Yazılım: Galeri Beyazı + Klasik Yağlıboya Açılış ---------- */
+.atelier-hero {
+    position: relative;
+    min-height: calc(100svh - 72px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #ffffff;
+    border-bottom: 1px solid var(--line);
+    overflow: hidden;
+}
+
+.atelier-sky {
+    width: 100%;
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: clamp(34px, 5.5vh, 72px) var(--pad) clamp(18px, 3vh, 36px);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 20px;
+}
+.atelier-side {
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink-2);
+    letter-spacing: -0.01em;
+}
+.atelier-side.r {
+    text-align: right;
+}
+.atelier-title {
+    font-family: "Newsreader", Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: clamp(36px, 5.2vw, 72px);
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    text-align: center;
+    color: var(--ink);
+}
+
+.atelier-rule {
+    width: 100%;
+    max-width: var(--max);
+    margin: 0 auto clamp(8px, 1.5vh, 18px);
+    padding: 0 var(--pad);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.atelier-rule i {
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+}
+.atelier-rule span {
+    font-size: 11px;
+    color: var(--ink-3);
+    line-height: 1;
+    user-select: none;
+}
+
+.atelier-stage-wrap {
+    width: 100%;
+    max-width: 1280px;
+    margin: auto auto 0;
+    padding: 0 clamp(12px, 2.5vw, 36px);
+}
+.atelier-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1344 / 537;
+    background: #ffffff;
+    cursor: crosshair;
+}
+.atelier-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: bottom center;
+    display: block;
+    user-select: none;
+    pointer-events: none;
+}
+.atelier-cv {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+}
+
+/* ---------- Tüm Sayfada Müze Editoryali: Newsreader Serif × PP Mori ---------- */
+.sec-title,
+.pillars-lead,
+.foot-say {
+    font-family: "Newsreader", Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+}
+.statement {
+    font-family: "Newsreader", Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+}
+.statement b {
+    font-weight: 400;
+    font-style: italic;
+    color: var(--ink);
+}
+
+/* ---------- Kızıl Elma Galeri Sahnesi (Bölümler arası editoryal tablo) ---------- */
+.kizil-sec {
+    max-width: var(--max);
+    margin: clamp(84px, 10vw, 148px) auto 0;
+    padding: 0 var(--pad);
+}
+.kizil-plate {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #ffffff;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    overflow: hidden;
+    cursor: crosshair;
+}
+.kizil-plate img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right bottom;
+    display: block;
+    user-select: none;
+    pointer-events: none;
+}
+.kizil-copy {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 44%;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(20px, 3.5vw, 48px) clamp(16px, 2vw, 32px) clamp(20px, 3.5vw, 48px) 0;
+    pointer-events: none;
+}
+.kizil-kicker {
+    font-size: 11.5px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 18px;
+}
+.kizil-quote {
+    font-family: "Newsreader", Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: clamp(26px, 3.4vw, 48px);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+}
+.kizil-line {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 22px 0 14px;
+}
+.kizil-line span {
+    font-size: 11px;
+    color: var(--ink-3);
+    line-height: 1;
+}
+.kizil-line i {
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+}
+.kizil-sub {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--ink-2);
+    max-width: 34ch;
+}
+
+@media (max-width: 820px) {
+    .atelier-hero { min-height: auto; }
+    .atelier-sky {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 10px;
+        padding-top: 28px;
+    }
+    .atelier-side,
+    .atelier-side.r {
+        text-align: center;
+        font-size: 12px;
+        color: var(--ink-3);
+    }
+    .kizil-plate {
+        aspect-ratio: auto;
+        display: flex;
+        flex-direction: column;
+    }
+    .kizil-copy {
+        position: static;
+        width: 100%;
+        padding: 32px 0 20px;
+    }
+    .kizil-plate img {
+        aspect-ratio: 16 / 9;
+    }
+}
+
+/* Dingin kapanış natürmortu (tüm sayfaların footerında ortak) */
+.foot-still {
+    width: min(100%, 720px);
+    margin: clamp(32px, 4.5vw, 52px) auto 0;
+}
+.foot-still img {
+    width: 100%;
+    height: auto;
+    display: block;
+    user-select: none;
+    pointer-events: none;
+}
+
+
+/* ==========================================================================
+   Müze Editoryal Header + Yenilenmiş Seçili İşler Sergi Kataloğu (v12.0)
+   ========================================================================== */
+.top-wrap {
+    background: color-mix(in srgb, #ffffff 90%, transparent);
+    border-bottom: 1px solid var(--line);
+}
+.top-hd {
+    height: 70px;
+}
+.top-name {
+    font-family: "Newsreader", Georgia, "Times New Roman", serif;
+    font-size: 20px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+}
+.top-nav {
+    background: transparent;
+    padding: 0;
+    border-radius: 0;
+    gap: 28px;
+}
+.top-nav a {
+    position: relative;
+    padding: 6px 0;
+    border-radius: 0;
+    font-size: 13px;
+    letter-spacing: .02em;
+    color: var(--ink-2);
+    background: transparent !important;
+}
+.top-nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--ink);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform .32s cubic-bezier(.22, 1, .36, 1);
+}
+.top-nav a:hover { color: var(--ink); }
+.top-nav a:hover::after { transform: scaleX(1); }
+
+.top-lang {
+    background: transparent;
+    padding: 0;
+    height: auto;
+    gap: 0;
+    border-radius: 0;
+    font-size: 12px;
+    letter-spacing: .08em;
+}
+.top-lang a {
+    display: inline-flex;
+    align-items: center;
+    width: auto;
+    height: auto;
+    padding: 4px 6px;
+    border-radius: 0;
+    background: transparent !important;
+    color: var(--ink-3);
+}
+.top-lang a:first-child::after {
+    content: "/";
+    margin-left: 10px;
+    color: var(--line-strong);
+    pointer-events: none;
+}
+.top-lang a[aria-current="true"] {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+}
+
+/* Yenilenmiş Seçili İşler: Müze Sergi Kataloğu + Paspartulu Çerçeve */
+.works-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: clamp(32px, 5vw, 76px);
+}
+.work-row {
+    grid-template-columns: 38px minmax(0, 1fr) auto;
+    padding: 20px 0;
+}
+.work-name {
+    font-family: "Newsreader", Georgia, "Times New Roman", serif;
+    font-size: clamp(22px, 2.3vw, 31px);
+    letter-spacing: -0.02em;
+}
+.work-row.on .work-n {
+    color: var(--ink);
+}
+.work-row.on .work-name::after {
+    content: " →";
+    font-family: "PP Mori", sans-serif;
+    font-size: 0.65em;
+    color: var(--ink-3);
+    margin-left: 6px;
+}
+.work-tag {
+    font-size: 11.5px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+.work-preview {
+    top: 96px;
+}
+.work-frame {
+    padding: 14px;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    aspect-ratio: auto;
+}
+.work-frame img {
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 0;
+}
+.work-caption {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+}
+.work-desc {
+    font-size: 14px;
+    line-height: 1.6;
+}
+.work-year {
+    font-size: 11.5px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+}
+
+/* Süreç & Yazılar: Müze serif uyumu */
+.pillar h3 {
+    font-family: "Newsreader", Georgia, "Times New Roman", serif;
+    font-size: clamp(22px, 2vw, 28px);
+    letter-spacing: -0.02em;
+}
+.post-title {
+    font-family: "Newsreader", Georgia, "Times New Roman", serif;
+    font-size: clamp(19px, 1.8vw, 25px);
+    letter-spacing: -0.015em;
+}
+.vthumb {
+    border-radius: 2px;
+    padding: 8px;
+    background: #ffffff;
+    border: 1px solid var(--line);
+}
+.vid-subbar {
+    margin-top: clamp(44px, 6vw, 68px);
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    margin-bottom: 24px;
+}
+.vid-channel-title {
+    font-family: "Newsreader", Georgia, "Times New Roman", serif;
+    font-size: clamp(20px, 2vw, 26px);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+}
+
+/* ---------- Seçili İşler: Müze Sergi Galerisi (v13.0) ---------- */
+.work-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(44px, 6vw, 72px);
+}
+
+/* Öne çıkan 2 büyük editoryal eser (tam genişlik 2 sütunlu sergi plakası) */
+.work-feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+    gap: clamp(24px, 4.5vw, 60px);
+    align-items: center;
+    padding-top: clamp(28px, 3.6vw, 44px);
+    border-top: 1px solid var(--line);
+}
+.work-feature.flip {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
+}
+.work-feature.flip .wf-media {
+    order: 2;
+}
+.wf-media {
+    display: block;
+    padding: 12px;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    transition: border-color .3s ease;
+}
+.wf-media:hover {
+    border-color: var(--ink);
+}
+.wf-media img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+    transition: transform .7s cubic-bezier(.22, 1, .36, 1);
+}
+.wf-media:hover img {
+    transform: scale(1.018);
+}
+.wf-body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.wf-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+}
+.wf-meta b {
+    font-weight: 400;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+}
+.wf-title {
+    font-family: "Newsreader", Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: clamp(28px, 3.2vw, 44px);
+    line-height: 1.06;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+}
+.wf-desc {
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--ink-2);
+    max-width: 46ch;
+}
+
+/* Diğer 4 iş: 2x2 paspartulu galeri ızgarası */
+.work-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(32px, 4.5vw, 56px) clamp(24px, 3.5vw, 44px);
+    padding-top: clamp(32px, 4vw, 48px);
+    border-top: 1px solid var(--line);
+}
+.witem {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.witem .wf-media {
+    padding: 10px;
+}
+.witem-title {
+    font-family: "Newsreader", Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: clamp(22px, 2.2vw, 30px);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+}
+.witem-desc {
+    font-size: 14px;
+    line-height: 1.58;
+    color: var(--ink-2);
+}
+
+.work-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 2px;
+}
+.work-stack span {
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 11.5px;
+    color: var(--ink-2);
+    background: #ffffff;
+}
+.work-links {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+}
+.work-cta {
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 16px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #ffffff;
+    font-size: 12.5px;
+    letter-spacing: .01em;
+    transition: opacity .2s ease;
+}
+.work-cta:hover { opacity: .82; }
+.work-detail {
+    font-size: 13px;
+    color: var(--ink-2);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 2px;
+    transition: color .2s, border-color .2s;
+}
+.work-detail:hover {
+    color: var(--ink);
+    border-bottom-color: var(--ink);
+}
+
+@media (max-width: 860px) {
+    .work-feature {
+        grid-template-columns: 1fr;
+    }
+    .work-feature.flip .wf-media {
+        order: 0;
+    }
+    .work-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ==========================================================================
+   v13.1 — Kutu-İçinde-Kutu Kaldırma, Buton Optik Ortalama & Mobil İyileştirme
+   ========================================================================== */
+/* Kutu içinde kutu yok: görseller doğrudan saf beyaz zemine oturur */
+.wf-media {
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #f5f5f3;
+}
+.witem .wf-media {
+    padding: 0 !important;
+}
+.vthumb {
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #f5f5f3;
+}
+.work-stack span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    padding: 6px 11px 5px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+}
+
+/* Butonlarda tam dikey + yatay optik ortalama (PP Mori baseline telafisi) */
+.work-cta,
+.foot-mail {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    padding: 2px 18px 0;
+    height: 38px;
+    text-align: center;
+}
+
+/* Mobil Header & Mobil Editoryal Düzen */
+.top-burger {
+    width: 38px;
+    height: 38px;
+    border: 0 !important;
+    border-radius: 0;
+    background: transparent !important;
+    gap: 6px;
+}
+.top-burger span {
+    width: 20px;
+    height: 1.5px;
+    background: var(--ink);
+}
+.top-burger[aria-expanded="true"] span {
+    background: var(--ink);
+}
+.top-burger[aria-expanded="true"] span:first-child {
+    transform: translateY(3.75px) rotate(45deg);
+}
+.top-burger[aria-expanded="true"] span:last-child {
+    transform: translateY(-3.75px) rotate(-45deg);
+}
+
+.top-drawer {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 60px;
+    bottom: 0;
+    min-height: calc(100dvh - 60px);
+    background: #ffffff;
+    border-top: 1px solid var(--line);
+}
+.top-drawer-in a {
+    font-family: "Newsreader", Georgia, "Times New Roman", serif;
+    font-size: 30px;
+    padding: 18px 0;
+    letter-spacing: -0.02em;
+}
+
+@media (max-width: 760px) {
+    .top-hd {
+        height: 60px;
+        grid-template-columns: 1fr auto;
+        gap: 12px;
+    }
+    .top-name { font-size: 17.5px; }
+    .top-nav { display: none; }
+    .top-burger { display: flex; }
+    .top-drawer { inset: 60px 0 0; }
+    .top-right { gap: 10px; }
+
+    .atelier-hero {
+        min-height: auto;
+        padding-bottom: 0;
+    }
+    .atelier-sky {
+        padding: 28px var(--pad) 16px;
+        gap: 8px;
+    }
+    .atelier-title {
+        font-size: clamp(32px, 9.2vw, 44px);
+        line-height: 1.05;
+    }
+    .atelier-side,
+    .atelier-side.r {
+        font-size: 11px;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+    }
+    .atelier-rule { margin-bottom: 10px; }
+    .atelier-stage-wrap { padding: 0 8px; }
+
+    .sec { padding-top: 64px; }
+    .sec-bar { margin-bottom: 24px; gap: 8px; }
+    .sec-title { font-size: clamp(28px, 7.6vw, 36px); }
+    .statement { font-size: clamp(24px, 6.4vw, 32px); line-height: 1.24; }
+
+    .work-gallery { gap: 40px; }
+    .work-feature { gap: 20px; padding-top: 24px; }
+    .work-cards { gap: 36px; padding-top: 28px; }
+    .wf-title { font-size: 28px; }
+    .witem-title { font-size: 24px; }
+    .work-cta { height: 40px; padding: 2px 20px 0; font-size: 13px; }
+
+    .kizil-sec { margin-top: 64px; }
+    .kizil-quote { font-size: clamp(26px, 7.2vw, 34px); }
+    .kizil-plate { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+    .pillars { grid-template-columns: 1fr; }
+    .pillar { padding: 22px 0; border-right: 0; border-bottom: 1px solid var(--line); }
+    .pillar:last-child { border-bottom: 0; }
+    .pillar-top { margin-bottom: 14px; }
+
+    .post-row {
+        grid-template-columns: 1fr auto;
+        gap: 6px 12px;
+        padding: 18px 0;
+    }
+    .post-date { grid-column: 1 / -1; font-size: 11.5px; }
+    .post-title { font-size: 19px; line-height: 1.3; }
+    .post-cat { display: none; }
+
+    .vids-grid { grid-template-columns: 1fr; gap: 26px; }
+    .vid-subbar { margin-top: 36px; padding-top: 20px; }
+
+    .site-foot { padding: 64px var(--pad) 40px; }
+    .foot-top { gap: 28px; }
+    .foot-cols { gap: 32px; }
+    .foot-still { margin-top: 28px; }
+}
+
+
+/* ---------- TR / EN Dil Geçişi: Keskin, Sade, Optik Ortalanmış Segmented Toggle (v13.2) ---------- */
+.top-lang {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    height: 32px;
+    padding: 2px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #ffffff;
+    font-size: 11px;
+    letter-spacing: .06em;
+}
+.top-lang a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 26px;
+    padding: 1px 8px 0;
+    border-radius: 999px;
+    line-height: 1;
+    color: var(--ink-3);
+    text-decoration: none !important;
+    transition: background .22s ease, color .22s ease;
+}
+.top-lang a:first-child::after {
+    content: none !important;
+}
+.top-lang a:hover {
+    color: var(--ink);
+}
+.top-lang a[aria-current="true"] {
+    background: var(--ink) !important;
+    color: #ffffff !important;
+    text-decoration: none !important;
+}
+
+
+/* ---------- TR / EN Dil Geçişi: Kutusuz, Yalnızca Temiz Tipografi (v13.3) ---------- */
+.top-lang {
+    border: 0 !important;
+    background: transparent !important;
+    padding: 0 !important;
+    height: auto !important;
+    gap: 12px !important;
+    border-radius: 0 !important;
+    font-size: 12px;
+    letter-spacing: .08em;
+}
+.top-lang a {
+    position: relative;
+    min-width: auto !important;
+    height: auto !important;
+    padding: 5px 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: var(--ink-3) !important;
+}
+.top-lang a::after {
+    content: "" !important;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--ink);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform .28s cubic-bezier(.22, 1, .36, 1);
+}
+.top-lang a:hover {
+    color: var(--ink) !important;
+}
+.top-lang a[aria-current="true"] {
+    background: transparent !important;
+    color: var(--ink) !important;
+}
+.top-lang a[aria-current="true"]::after {
+    transform: scaleX(1);
+}
+.top-burger { gap: 6px; }
+.top-burger span { height: 1px; width: 18px; }
+.top-burger[aria-expanded="true"] span:first-child { transform: translateY(3.5px) rotate(45deg); }
+.top-burger[aria-expanded="true"] span:last-child { transform: translateY(-3.5px) rotate(-45deg); }

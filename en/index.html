@@ -155,9 +155,11 @@
 }</script>
     <link rel="alternate" type="application/rss+xml" title="Emirhan Güngörmez Blog" href="https://emirhangungormez.com.tr/feed.xml">
     <link rel="preload" href="/assets/fonts/PPMori-Regular.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/ikiye/left.webp?v=10" as="image">
-    <link rel="preload" href="/ikiye/right.webp?v=10" as="image">
-    <link rel="stylesheet" href="/ikiye/ikiye.css?v=4.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&display=swap">
+    <link rel="preload" href="/ikiye/atelier.webp?v=1" as="image">
+    <link rel="stylesheet" href="/ikiye/ikiye.css?v=13.3">
 </head>
 <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -170,7 +172,6 @@
                 <a href="#work">Work</a>
                 <a href="/en/blog.html">Writing</a>
                 <a href="/en/cv.html">CV</a>
-                <a href="/en/lab.html">Lab</a>
                 <a href="/en/contact.html">Contact</a>
             </nav>
             <div class="top-right">
@@ -183,18 +184,23 @@
                 <a href="#work">Work</a>
                 <a href="/en/blog.html">Writing</a>
                 <a href="/en/cv.html">CV</a>
-                <a href="/en/lab.html">Lab</a>
                 <a href="/en/contact.html">Contact</a>
             </nav>
         </div>
     </div>
 
-    <section class="hero" aria-label="Split in two">
-        <canvas class="bg-code" aria-hidden="true"></canvas>
-        <div class="stage" role="img" aria-label="A human split in two: the left half in flesh, the right half turning into code under the cursor, still tethered together by threads">
-            <canvas class="layer l"></canvas>
-            <canvas class="layer r"></canvas>
-            <canvas class="threads"></canvas>
+    <section class="atelier-hero" aria-label="Philosophy and Software">
+        <div class="atelier-sky">
+            <span class="atelier-side">Philosophy &amp; Software</span>
+            <p class="atelier-title">Thought into code,<br>code into worlds.</p>
+            <span class="atelier-side r">Games · Systems · Writing</span>
+        </div>
+        <div class="atelier-rule" aria-hidden="true"><i></i><span>+</span><i></i></div>
+        <div class="atelier-stage-wrap">
+            <div class="atelier-frame" data-cv="atelier" role="img" aria-label="Classical oil painting of philosophers gathered around a laptop and ancient manuscripts, overlaid with live software vision tracking boxes">
+                <img src="/ikiye/atelier.webp?v=1" alt="Classical oil painting uniting philosophy and software" width="1344" height="537">
+                <canvas class="atelier-cv" aria-hidden="true"></canvas>
+            </div>
         </div>
     </section>
 
@@ -209,24 +215,109 @@
         <section class="sec reveal" id="work" aria-label="Selected work">
             <div class="sec-bar">
                 <h2 class="sec-title">Selected work<sup>(6)</sup></h2>
-                <div class="sec-meta"><span>2023 — today</span></div>
+                <div class="sec-meta"><span>Games, platforms and studios · 2023 — today</span></div>
             </div>
-            <div class="works-grid">
-                <div class="works-list">
-                    <a class="work-row on" href="https://kuran23.emirhangungormez.com.tr" target="_blank" rel="noopener noreferrer" data-img="/v4/works/kuran23.webp?v=3" data-alt="Kuran23" data-desc="A calm study platform unifying translations, tafsir, hadith search and AI-assisted guidance." data-year="2024 — 2026"><span class="work-n">01</span><span class="work-name">Kuran23</span><span class="work-tag">Platform &amp; AI</span></a>
-                    <a class="work-row" href="https://store.steampowered.com/app/3849950/Barzakh_Star_Gardener/" target="_blank" rel="noopener noreferrer" data-img="/v4/works/barzakh.webp?v=3" data-alt="Barzakh: Star Gardener" data-desc="An atmospheric indie adventure built around exploration, symbolic storytelling and unseen thresholds." data-year="2025 — 2026"><span class="work-n">02</span><span class="work-name">Barzakh: Star Gardener</span><span class="work-tag">Game · Steam</span></a>
-                    <a class="work-row" href="https://store.steampowered.com/app/3411890/Truck_Up_Catch_Me_If_You_Can/" target="_blank" rel="noopener noreferrer" data-img="/v4/works/truckup.webp?v=3" data-alt="Truck Up" data-desc="High-tempo multiplayer pursuit and physics-driven vehicle chaos on PC." data-year="2024 — 2025"><span class="work-n">03</span><span class="work-name">Truck Up</span><span class="work-tag">Game · Steam</span></a>
-                    <a class="work-row" href="https://han23studio.itch.io/callcut" target="_blank" rel="noopener noreferrer" data-img="/v4/works/callcut.webp?v=3" data-alt="CallCut" data-desc="An experimental game jam prototype built under tight constraints." data-year="2026"><span class="work-n">04</span><span class="work-name">CallCut</span><span class="work-tag">Game · Game jam</span></a>
-                    <a class="work-row" href="https://han13.emirhangungormez.com.tr" target="_blank" rel="noopener noreferrer" data-img="/v4/works/han13.webp?v=3" data-alt="Han13" data-desc="Web engineering and digital presence studio crafted for businesses in Germany." data-year="2023 — Present"><span class="work-n">05</span><span class="work-name">Han13</span><span class="work-tag">Web &amp; agency</span></a>
-                    <a class="work-row" href="https://han.emirhangungormez.com.tr" target="_blank" rel="noopener noreferrer" data-img="/v4/works/han.webp?v=3" data-alt="HAN Interactive" data-desc="Independent studio crafting games, tools and interactive experiences." data-year="2024 — Present"><span class="work-n">06</span><span class="work-name">HAN Interactive</span><span class="work-tag">Game studio</span></a>
+            <div class="work-gallery">
+                <article class="work-feature">
+                    <a class="wf-media" href="https://kuran23.com.tr" target="_blank" rel="noopener noreferrer">
+                        <img src="/v4/works/kuran23.webp?v=3" alt="Kuran23" loading="lazy">
+                    </a>
+                    <div class="wf-body">
+                        <div class="wf-meta"><b>01 / 06</b><span>Platform &amp; AI</span><span>2024 — 2026</span></div>
+                        <h3 class="wf-title">Kuran23</h3>
+                        <p class="wf-desc">A calm study platform unifying translations, tafsir, hadith archives, digital library and AI-assisted research in one focused reading space.</p>
+                        <div class="work-stack"><span>React 19</span><span>Supabase</span><span>AI</span><span>Cloudflare</span></div>
+                        <div class="work-links">
+                            <a class="work-cta" href="https://kuran23.com.tr" target="_blank" rel="noopener noreferrer">kuran23.com.tr ↗</a>
+                            <a class="work-detail" href="/en/kuran23.html">Case study →</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="work-feature flip">
+                    <a class="wf-media" href="https://store.steampowered.com/app/3849950/Barzakh_Star_Gardener/" target="_blank" rel="noopener noreferrer">
+                        <img src="/v4/works/barzakh.webp?v=3" alt="Barzakh: Star Gardener" loading="lazy">
+                    </a>
+                    <div class="wf-body">
+                        <div class="wf-meta"><b>02 / 06</b><span>Indie Game · Steam</span><span>2025 — 2026</span></div>
+                        <h3 class="wf-title">Barzakh: Star Gardener</h3>
+                        <p class="wf-desc">An atmospheric indie adventure guided by stars—built around exploration, symbolic puzzles and unseen thresholds.</p>
+                        <div class="work-stack"><span>Unreal Engine 5</span><span>Blueprint</span><span>Narrative</span><span>Steam</span></div>
+                        <div class="work-links">
+                            <a class="work-cta" href="https://store.steampowered.com/app/3849950/Barzakh_Star_Gardener/" target="_blank" rel="noopener noreferrer">View on Steam ↗</a>
+                            <a class="work-detail" href="/en/barzakh.html">Case study →</a>
+                        </div>
+                    </div>
+                </article>
+
+                <div class="work-cards">
+                    <article class="witem">
+                        <a class="wf-media" href="https://store.steampowered.com/app/3411890/Truck_Up_Catch_Me_If_You_Can/" target="_blank" rel="noopener noreferrer">
+                            <img src="/v4/works/truckup.webp?v=3" alt="Truck Up" loading="lazy">
+                        </a>
+                        <div class="wf-meta"><b>03 / 06</b><span>Game · Steam</span><span>2024 — 2025</span></div>
+                        <h3 class="witem-title">Truck Up</h3>
+                        <p class="witem-desc">High-tempo multiplayer pursuit combining physics-driven vehicle gameplay, defense mechanics and chaotic action on PC.</p>
+                        <div class="work-stack"><span>Unreal Engine 5</span><span>Multiplayer</span><span>Physics</span></div>
+                        <div class="work-links">
+                            <a class="work-cta" href="https://store.steampowered.com/app/3411890/Truck_Up_Catch_Me_If_You_Can/" target="_blank" rel="noopener noreferrer">View on Steam ↗</a>
+                            <a class="work-detail" href="/en/truckup.html">Case study →</a>
+                        </div>
+                    </article>
+
+                    <article class="witem">
+                        <a class="wf-media" href="https://han.emirhangungormez.com.tr/en/" target="_blank" rel="noopener noreferrer">
+                            <img src="/v4/works/han.webp?v=3" alt="HAN Interactive" loading="lazy">
+                        </a>
+                        <div class="wf-meta"><b>04 / 06</b><span>Studio &amp; Fab</span><span>2024 — Present</span></div>
+                        <h3 class="witem-title">HAN Interactive</h3>
+                        <p class="witem-desc">Independent studio developing original games, Unreal Engine 5.8 / 5.9 C++ plugins (BodyCam Kit, Mover BodyCam, Blood for GASP, GraphKit) and 10+ Fab packs.</p>
+                        <div class="work-stack"><span>Unreal Engine 5.9</span><span>C++</span><span>10+ Fab Packs</span></div>
+                        <div class="work-links">
+                            <a class="work-cta" href="https://han.emirhangungormez.com.tr/en/" target="_blank" rel="noopener noreferrer">Visit studio ↗</a>
+                            <a class="work-detail" href="https://han.emirhangungormez.com.tr/en/fab.html" target="_blank" rel="noopener noreferrer">Fab catalog →</a>
+                        </div>
+                    </article>
+
+                    <article class="witem">
+                        <a class="wf-media" href="https://han13.emirhangungormez.com.tr" target="_blank" rel="noopener noreferrer">
+                            <img src="/v4/works/han13.webp?v=3" alt="Han13 Studio" loading="lazy">
+                        </a>
+                        <div class="wf-meta"><b>05 / 06</b><span>Web &amp; Agency</span><span>2023 — Present</span></div>
+                        <h3 class="witem-title">Han13 Studio</h3>
+                        <p class="witem-desc">Digital studio crafting high-performance web architecture, mobile interfaces and clean brand presence for businesses in Germany.</p>
+                        <div class="work-stack"><span>Web Architecture</span><span>UI/UX</span><span>Germany</span></div>
+                        <div class="work-links">
+                            <a class="work-cta" href="https://han13.emirhangungormez.com.tr" target="_blank" rel="noopener noreferrer">Visit Han13 ↗</a>
+                        </div>
+                    </article>
+
+                    <article class="witem">
+                        <a class="wf-media" href="https://han23studio.itch.io/callcut" target="_blank" rel="noopener noreferrer">
+                            <img src="/v4/works/callcut.webp?v=3" alt="CallCut" loading="lazy">
+                        </a>
+                        <div class="wf-meta"><b>06 / 06</b><span>Epic AI MegaJam</span><span>2026</span></div>
+                        <h3 class="witem-title">CallCut</h3>
+                        <p class="witem-desc">A short first-person horror prototype built in Unreal Engine in four days for the 2026 Epic AI MegaJam around a shifting labyrinth and repeating take.</p>
+                        <div class="work-stack"><span>Unreal Engine 5</span><span>4 Days</span><span>Game Jam</span></div>
+                        <div class="work-links">
+                            <a class="work-cta" href="https://han23studio.itch.io/callcut" target="_blank" rel="noopener noreferrer">Play on itch.io ↗</a>
+                        </div>
+                    </article>
                 </div>
-                <figure class="work-preview">
-                    <div class="work-frame"><img src="/v4/works/kuran23.webp?v=3" alt="Kuran23" data-work-img></div>
-                    <figcaption class="work-caption">
-                        <p class="work-desc" data-work-desc>A calm study platform unifying translations, tafsir, hadith search and AI-assisted guidance.</p>
-                        <span class="work-year" data-work-year>2024 — 2026</span>
-                    </figcaption>
-                </figure>
+            </div>
+        </section>
+
+        <section class="kizil-sec reveal" id="ideal" aria-label="Kızıl Elma">
+            <div class="kizil-plate" data-cv="kizilelma" role="img" aria-label="Classical oil painting of an Ottoman commander holding the Kızıl Elma with live vision tracking overlay">
+                <div class="kizil-copy">
+                    <span class="kizil-kicker">Kızıl Elma · Will &amp; Horizon</span>
+                    <h2 class="kizil-quote">The distant ideal belongs<br>to the one who builds the road.</h2>
+                    <div class="kizil-line" aria-hidden="true"><span>+</span><i></i></div>
+                    <p class="kizil-sub">Every enduring work bridges heritage and tomorrow—uniting philosophical thought with engineering discipline.</p>
+                </div>
+                <img src="/ikiye/kizilelma.webp?v=1" alt="Classical oil painting of an Ottoman commander holding the Kızıl Elma" width="1344" height="756" loading="lazy">
+                <canvas class="atelier-cv" aria-hidden="true"></canvas>
             </div>
         </section>
 
@@ -272,9 +363,18 @@
         <section class="sec reveal" id="videos" aria-label="YouTube videos">
             <div class="sec-bar">
                 <h2 class="sec-title">Latest videos</h2>
+                <div class="sec-meta"><span>@EmirhanBinAbdusselam</span><a class="u-link" href="https://www.youtube.com/@EmirhanBinAbdusselam" target="_blank" rel="noopener noreferrer">Open channel ↗</a></div>
+            </div>
+            <div class="vids-grid" data-yt-feed="emirhan">
+                <a class="vcard" href="https://www.youtube.com/watch?v=JhPgT98xf9Y" target="_blank" rel="noopener noreferrer"><span class="vthumb"><img src="https://i.ytimg.com/vi/JhPgT98xf9Y/hqdefault.jpg" alt="" loading="lazy"></span><span class="vtitle">Hiçbir Şeyi İspatlayamazsın. O Hâlde Neden Bu Kadar Eminsin?</span><span class="vdate">2026-12-15</span></a>
+                <a class="vcard" href="https://www.youtube.com/watch?v=Ae-_vq50oBA" target="_blank" rel="noopener noreferrer"><span class="vthumb"><img src="https://i.ytimg.com/vi/Ae-_vq50oBA/hqdefault.jpg" alt="" loading="lazy"></span><span class="vtitle">Kur'an Yeter Diyorsan, Bu 7 Soruyu Cevapla</span><span class="vdate">2026-12-09</span></a>
+                <a class="vcard" href="https://www.youtube.com/watch?v=kjsBKAErhtg" target="_blank" rel="noopener noreferrer"><span class="vthumb"><img src="https://i.ytimg.com/vi/kjsBKAErhtg/hqdefault.jpg" alt="" loading="lazy"></span><span class="vtitle">Mekke'nin En Şık Genciydi, Kefeni Ayaklarına Yetmedi | Neden Hz. Mus'ab?</span><span class="vdate">2026-12-07</span></a>
+            </div>
+            <div class="sec-bar vid-subbar">
+                <h3 class="vid-channel-title">HAN Interactive · Games &amp; Dev</h3>
                 <div class="sec-meta"><span>@han23studio</span><a class="u-link" href="https://www.youtube.com/@han23studio" target="_blank" rel="noopener noreferrer">All videos ↗</a></div>
             </div>
-            <div class="vids-grid" data-yt-feed>
+            <div class="vids-grid" data-yt-feed="han23">
                 <a class="vcard" href="https://www.youtube.com/watch?v=1OgthNLYZxc" target="_blank" rel="noopener noreferrer"><span class="vthumb"><img src="https://i.ytimg.com/vi/1OgthNLYZxc/hqdefault.jpg" alt="" loading="lazy"></span><span class="vtitle">The Game Awards'ı GTA 6 Süpürdü, Peki Gecenin Asıl Olayı Neydi?</span><span class="vdate">2026-12-11</span></a>
                 <a class="vcard" href="https://www.youtube.com/watch?v=xmveqYeV1XU" target="_blank" rel="noopener noreferrer"><span class="vthumb"><img src="https://i.ytimg.com/vi/xmveqYeV1XU/hqdefault.jpg" alt="" loading="lazy"></span><span class="vtitle">Arcane Ekibinin Valorant Filmi Türkiye'de mi Geçiyor?</span><span class="vdate">2026-12-11</span></a>
                 <a class="vcard" href="https://www.youtube.com/watch?v=5A8ZDzWEgFA" target="_blank" rel="noopener noreferrer"><span class="vthumb"><img src="https://i.ytimg.com/vi/5A8ZDzWEgFA/hqdefault.jpg" alt="" loading="lazy"></span><span class="vtitle">Steam Next Fest Kaldırılıyor mu? Valve Şubat'ı Neden İptal Etti</span><span class="vdate">2026-12-01</span></a>
@@ -287,7 +387,6 @@
             <div class="foot-top">
                 <div>
                     <p class="foot-say">Say hi</p>
-                    <p class="foot-loc">Bursa, Türkiye</p>
                     <a class="foot-mail" href="mailto:han23studio@gmail.com">han23studio@gmail.com</a>
                 </div>
                 <div class="foot-cols">
@@ -303,12 +402,12 @@
                     <div>
                         <a href="/en/blog.html">Blog</a>
                         <a href="/en/cv.html">CV</a>
-                        <a href="/en/lab.html">Lab</a>
                         <a href="/en/contact.html">Contact</a>
                         <a href="/en/privacy.html">Privacy &amp; cookies</a>
                     </div>
                 </div>
             </div>
+            <figure class="foot-still"><img src="/ikiye/colophon.webp?v=1" alt="Classical still life of a manuscript, Kızıl Elma, brass compass and laptop" width="1286" height="261" loading="lazy"></figure>
             <div class="foot-bottom">
                 <span>© 2026 Emirhan Güngörmez</span>
                 <a class="u-link" href="#top">Back to top ↑</a>
@@ -316,6 +415,7 @@
         </div>
     </footer>
 
-    <script src="/ikiye/ikiye.js?v=4.0" defer></script>
+    <script src="/ikiye/atelier-hero.js?v=2.2" defer></script>
+    <script src="/ikiye/ikiye.js?v=9.2" defer></script>
 </body>
 </html>

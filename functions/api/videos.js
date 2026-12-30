@@ -1,6 +1,9 @@
-// YouTube kanalının herkese açık akışından son videoları döndürür (API anahtarı gerekmez).
-// Sonuç 30 dakika önbellekte tutulur; akışa ulaşılamazsa sayfadaki sabit videolar kalır.
-const FEED = "https://www.youtube.com/feeds/videos.xml?channel_id=UCmysXM43kCKUU0_fTw_uoUQ";
+// YouTube kanallarının herkese açık akışından son videoları döndürür (API anahtarı gerekmez).
+// ?channel=han23 (varsayılan) veya ?channel=emirhan (@EmirhanBinAbdusselam).
+const CHANNELS = {
+    han23: "https://www.youtube.com/feeds/videos.xml?channel_id=UCmysXM43kCKUU0_fTw_uoUQ",
+    emirhan: "https://www.youtube.com/feeds/videos.xml?channel_id=UCBhSlXvVMAtVSFzYEidNmaw",
+};
 const TTL = 1800;
 
 const pick = (s, tag) => (s.match(new RegExp("<" + tag + "[^>]*>([^<]*)</" + tag + ">")) || [])[1] || "";
@@ -15,12 +18,15 @@ export function parseFeed(xml, limit = 3) {
 }
 
 export async function onRequestGet(ctx) {
+    const url = new URL(ctx.request.url);
+    const ch = url.searchParams.get("channel") === "emirhan" ? "emirhan" : "han23";
+    const feedUrl = CHANNELS[ch];
     const cache = caches.default;
-    const key = new Request(new URL("/api/videos", ctx.request.url).toString());
+    const key = new Request(new URL("/api/videos?channel=" + ch, url.origin).toString());
     const hit = await cache.match(key);
     if (hit) return hit;
     try {
-        const r = await fetch(FEED, { cf: { cacheTtl: TTL } });
+        const r = await fetch(feedUrl, { cf: { cacheTtl: TTL } });
         if (!r.ok) throw new Error("feed " + r.status);
         const list = parseFeed(await r.text());
         if (!list.length) throw new Error("empty");
